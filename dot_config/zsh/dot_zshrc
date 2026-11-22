@@ -47,8 +47,6 @@ KEYTIMEOUT=1
 alias v="vim"
 alias vim="nvim"
 alias y="yazi"
-alias cat="bat"
-alias grep="rg"
 alias cl="clear"
 alias cd="z"
 
@@ -58,6 +56,9 @@ bindkey -s '^f' ' sesh connect "$(sesh list -i | fzf --ansi --preview '\''sesh p
 
 # Homebrew
 export PATH="/opt/homebrew/bin:$PATH"
+HOMEBREW_NO_ANALYTICS=1
+HOMEBREW_NO_INSECURE_REDIRECT=1
+HOMEBREW_CASK_OPTS=--require-sha
 
 # fzf
 source <(fzf --zsh)
