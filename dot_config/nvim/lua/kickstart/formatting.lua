@@ -15,9 +15,10 @@ do
 
   -- Filetypes that are auto-formatted on save
   local format_on_save_ft = {
+    htmldjango = true,
     lua = true,
     python = true,
-    htmldjango = true,
+    toml = true,
     typescript = true,
   }
 
@@ -33,6 +34,7 @@ do
     -- You can also specify external formatters in here.
     formatters_by_ft = {
       -- lua: handled by stylua in lsp.lua
+      toml = { 'tombi' },
       markdown = { 'rumdl' },
       -- Conform can run multiple formatters sequentially. Use 'stop_after_first' to run the first available formatter from the list.
       python = { 'ruff_format' },
