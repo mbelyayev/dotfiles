@@ -3,16 +3,24 @@
 [user]
   name = Maxim Belyayev
   useConfigOnly = true # CRITICAL: prevents sytem email exposure if email not identified below
+  signingKey = 657EBF211D87690F
+  email = m@belyayev.org
+
+[commit]
+  gpgSign = true
 
 [core]
-	editor = vim
- 
+  editor = vim
+
+[http]
+  postBuffer = 524288000
+  maxRequestBuffer = 524288000
+
 [pull]
   rebase = true 
 
-[http]
-	postBuffer = 524288000
-	maxRequestBuffer = 524288000
+[tag]
+  gpgSign = true
 
 # Conditional Config
 
