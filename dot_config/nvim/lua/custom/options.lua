@@ -12,7 +12,14 @@ vim.o.winborder = 'rounded'
 
 -- Override settings set for man file types by
 -- opt/homebrew/Cellar/neovim/<version>/share/nvim/runtime/ftplugin/man.vim
+vim.g.man_hardwrap = false
+
 vim.api.nvim_create_autocmd('FileType', {
   pattern = 'man',
-  callback = function() vim.opt_local.relativenumber = true end,
+  callback = function()
+    vim.opt_local.number = true
+    vim.opt_local.relativenumber = false
+    vim.opt_local.wrap = true
+    vim.opt_local.linebreak = true
+  end,
 })
