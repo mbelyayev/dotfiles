@@ -23,3 +23,8 @@ vim.api.nvim_create_autocmd('FileType', {
     vim.opt_local.linebreak = true
   end,
 })
+
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'qf',
+  callback = function() vim.opt_local.wrap = true end,
+})
