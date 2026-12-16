@@ -138,7 +138,18 @@ do
       },
     },
     --- python ---
-    pyrefly = {},
+    pyrefly = {
+      cmd = function(dispatchers, config)
+        local venv = config.root_dir and (config.root_dir .. '/.venv')
+        local env
+        if venv and vim.uv.fs_stat(venv .. '/bin/python') then env = { VIRTUAL_ENV = venv } end
+        return vim.lsp.rpc.start({ 'pyrefly', 'lsp' }, dispatchers, {
+          cwd = config.cmd_cwd,
+          env = env,
+          detached = config.detached,
+        })
+      end,
+    },
     --- toml ---
     tombi = {},
     --- typescript ---
